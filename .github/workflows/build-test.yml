@@ -40,7 +40,7 @@ jobs:
           # checkout the ref given by dispatch, or HEAD otherwise
           ref: ${{ inputs.refToBuild || '' }}
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
           cache: true
@@ -83,7 +83,7 @@ jobs:
           go=$(python3 -c "import tomllib;print(tomllib.load(open('mise.toml','rb'))['tools']['go'])")
           echo "go=$go" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ steps.tools.outputs.go }}
 
